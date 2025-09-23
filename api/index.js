@@ -7,6 +7,7 @@ import authRouter from "./routes/authRoutes.js"
 import cookieParser from "cookie-parser";
 import listingRoutes from './routes/listingRoutes.js'
 import path from 'path'
+import serverless from "serverless-http";
 
 const app=express()
 
