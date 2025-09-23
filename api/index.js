@@ -7,7 +7,6 @@ import authRouter from "./routes/authRoutes.js"
 import cookieParser from "cookie-parser";
 import listingRoutes from './routes/listingRoutes.js'
 import path from 'path'
-import serverless from "serverless-http";
 
 const app=express()
 
@@ -52,4 +51,7 @@ app.use((error,req,res,next)=>{
   })
 })
 
-export const handler = serverless(app);
+app.listen(3000,()=>{
+  console.log("Server is Listening on port 3000...");
+  
+})
