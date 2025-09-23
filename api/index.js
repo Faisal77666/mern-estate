@@ -10,8 +10,6 @@ import path from 'path'
 
 const app=express()
 
-const PORT = process.env.PORT || 3000;
-
 
 mongoose.connect(process.env.MONGO).then(()=>{
   console.log("MongoDb is connected!");
@@ -35,6 +33,7 @@ app.use('/api/listing',listingRoutes)
  app.use(express.static(path.join(__dirname, '../client/dist')));
 
  app.get('*',(req,res)=>{
+
    res.sendFile(path.join(__dirname, '../client/dist/index.html'));
  });
 
