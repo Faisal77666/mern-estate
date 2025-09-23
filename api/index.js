@@ -36,6 +36,10 @@ app.use('/api/listing',listingRoutes)
 //   res.sendFile(path.join(__dirname, '../client/dist/index.html'));
 // });
 
+app.get('/', (req, res, next) => {
+  console.log("Faisal Pyara")
+});
+
 
 app.use((error,req,res,next)=>{
   const statuscode=error.statuscode || 500
