@@ -45,4 +45,7 @@ app.use((error,req,res,next)=>{
   })
 })
 
-export const handler = serverless(app);
+app.listen(3000,()=>{
+  console.log("Server is Listening on port 3000...");
+  
+})
