@@ -10,6 +10,8 @@ import path from 'path'
 
 const app=express()
 
+const PORT = process.env.PORT || 3000;
+
 
 mongoose.connect(process.env.MONGO).then(()=>{
   console.log("MongoDb is connected!");
@@ -30,11 +32,11 @@ app.use("/api/user",userRouter)
 app.use('/api/auth',authRouter)
 app.use('/api/listing',listingRoutes)
 
-// app.use(express.static(path.join(__dirname, '../client/dist')));
+ app.use(express.static(path.join(__dirname, '../client/dist')));
 
-// app.get('*',(req,res)=>{
-//   res.sendFile(path.join(__dirname, '../client/dist/index.html'));
-// });
+ app.get('*',(req,res)=>{
+   res.sendFile(path.join(__dirname, '../client/dist/index.html'));
+ });
 
 app.get('/', (req, res, next) => {
   console.log("Faisal Pyara")
@@ -51,7 +53,6 @@ app.use((error,req,res,next)=>{
   })
 })
 
-app.listen(3000,()=>{
-  console.log("Server is Listening on port 3000...");
-  
-})
+app.listen(PORT, () => {
+  console.log(`Server is listening on port ${PORT}...`);
+});
