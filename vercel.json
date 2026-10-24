@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/api/auth/:path*",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/api/user/:path*",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/api/listing/:path*",
+      "destination": "/api/index"
+    }
+  ]
+}
